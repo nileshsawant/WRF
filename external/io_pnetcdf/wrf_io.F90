@@ -835,7 +835,9 @@ LOGICAL FUNCTION ncd_ok_to_put_dom_ti( DataHandle )
       dryrun       = ( filestate .EQ. WRF_FILE_OPENED_NOT_COMMITTED )
       first_output = ncd_is_first_operation( DataHandle )
 !      retval = .NOT. dryrun .AND. first_output
-      retval = dryrun
+!      retval = dryrun
+      ! WPS-PNETCDF-PATCH: also allow put_dom_ti after commit (REDEF/ENDDEF wrapper handles mode transition)
+      retval = dryrun .OR. ( filestate .EQ. WRF_FILE_OPENED_FOR_WRITE )
     ENDIF
     ncd_ok_to_put_dom_ti = retval
     RETURN
